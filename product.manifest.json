@@ -1,0 +1,18 @@
+{
+  "product_id": "prod-halden-trail-87637997",
+  "version": "v1",
+  "language": "python",
+  "rationale": "Single-file deterministic Python app implementing IT hardware purchase approvals (> $300) and 14-day equipment loans with daily overdue checks. Uses stdlib only, persists state via RUNTIME_STATE_PATH, and follows stdio_jsonrpc_v1 protocol.",
+  "build_command": [
+    "/usr/bin/python3",
+    "-m",
+    "py_compile",
+    "src/app.py"
+  ],
+  "run_command": [
+    "/usr/bin/python3",
+    "src/app.py"
+  ],
+  "test_language": "python",
+  "protocol": "stdio_jsonrpc_v1"
+}
