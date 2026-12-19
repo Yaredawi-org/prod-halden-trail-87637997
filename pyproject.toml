@@ -1,7 +1,11 @@
 [project]
 name = "prod-halden-trail-87637997"
 version = "1.0.0"
-description = "IT hardware purchase approvals and equipment loans"
+description = "IT Ops hardware purchase approvals and equipment loan management"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
