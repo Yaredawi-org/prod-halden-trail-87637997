@@ -1,18 +1,16 @@
 [project]
-name = "it-ops-policy-engine"
+name = "prod-halden-trail-87637997"
 version = "1.0.0"
-description = "IT Ops Policy Engine for hardware purchases and equipment loans"
+description = "IT Ops hardware purchase approval and equipment loan policy engine"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
 license = {text = "MIT"}
-authors = [
-  {name = "Local IT Ops", email = "it-ops@example.com"}
-]
 classifiers = [
-  "Programming Language :: Python :: 3",
-  "License :: OSI Approved :: MIT License",
-  "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
 ]
 
 [build-system]

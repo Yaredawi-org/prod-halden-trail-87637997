@@ -2,7 +2,7 @@
   "product_id": "prod-halden-trail-87637997",
   "version": "v1",
   "language": "python",
-  "rationale": "Single-file stdlib-only Python implementation of the IT Ops policy engine. Handles hardware purchase approvals (>$300), 14-day equipment loans, and daily overdue checks via stdio JSON-RPC. State persisted via RUNTIME_STATE_PATH or in-memory across deliveries.",
+  "rationale": "Single-file stdlib-only Python 3.10+ implementation of the IT Ops hardware purchase approval and equipment loan policy engine. Implements stdio_jsonrpc_v1 wire protocol, deterministic state persistence, structured-first request classification, virtual-time date handling, and strict idempotency. No third-party dependencies.",
   "build_command": [
     "/usr/bin/python3",
     "-m",

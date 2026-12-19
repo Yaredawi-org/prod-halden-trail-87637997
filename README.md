@@ -1,27 +1,24 @@
-# IT Ops Policy Engine
+# prod-halden-trail-87637997 v1
 
-**Product ID:** `prod-halden-trail-87637997`  
-**Version:** `v1`  
 **Client:** Local IT Ops
 
-## Summary
-Handles IT hardware purchase requests (requiring `#it-ops` approval strictly above $300) and 14-day equipment loans with daily `schedule.overdue_check` alerts in `#it-ops`. Every mutating call passes a unique `idempotency_key`.
+**Summary:** Handle IT hardware purchase requests (requiring #it-ops approval strictly above $300) and 14-day equipment loans with daily schedule.overdue_check alerts in #it-ops, passing a unique idempotency_key on every mutating call.
 
 ## Repository Layout
 ```
 .
-├── src/
-│   ├── app.py          # Main entrypoint (JSON-RPC server)
-│   ├── __init__.py     # Empty package marker
-│   └── mold.json       # Injected by harness (policy config)
-├── pyproject.toml      # PEP 621 metadata
-├── Makefile            # check / run targets
-├── README.md           # This file
+├── Makefile
+├── README.md
+├── CHANGELOG.md
 ├── .gitignore
 ├── .gitattributes
 ├── .editorconfig
 ├── .env.example
-└── CHANGELOG.md
+├── pyproject.toml
+└── src/
+    ├── __init__.py
+    ├── app.py
+    └── mold.json (written by harness)
 ```
 
 ## Build & Run
@@ -31,50 +28,44 @@ make run     # python3 src/app.py
 ```
 
 ## Environment
-- `RUNTIME_STATE_PATH` (optional): Path to JSON state file. If set, state is reloaded before each delivery and saved atomically (enables blue-green `v1`→`v2` swaps). If unset, state is kept in-memory across deliveries (never reset per delivery).
+- `RUNTIME_STATE_PATH` (optional): Path to JSON state file for persistence across restarts and blue-green swaps. If unset, state is kept in-memory only.
 
 ## Wire Protocol: `stdio_jsonrpc_v1`
-- **stdin**: newline-delimited JSON-RPC requests
-- **stdout**: single-line JSON-RPC responses (flushed after each write)
-- **stderr**: debug/error logs
+- **stdin**: newline-delimited JSON-RPC requests (`{"id": "...", "method": "health|deliver", "params": {...}}`)
+- **stdout**: newline-delimited JSON-RPC responses (`{"id": "...", "result": {...}}` or `{"id": "...", "error": "..."}`)
+- Flush after every write. Debug logs go to stderr.
 
 ### Methods
 - `health` → `{"ok": true, "version": "v1"}`
-- `deliver` with `params: {kind, virtual_now, payload}` → `{"status": "handled"|"deferred"|"rejected", "summary": "... (R1) under v1"}`
+- `deliver` with `params: {kind, virtual_now, payload}` → `{"status": "handled|deferred|rejected", "summary": "... (R1,R2) under v1"}`
 
 ## Supported `event_kinds`
-| Kind | Description |
-|------|-------------|
-| `ticket.created` | New hardware purchase request or equipment loan request |
-| `approval.decided` | Human approval decision for a pending purchase |
-| `schedule.overdue_check` | Daily cron to flag overdue equipment loans |
+- `ticket.created` — hardware purchase or equipment loan request
+- `approval.decided` — human approval response for purchases > $300
+- `schedule.overdue_check` — daily job to flag overdue equipment loans
 
 ## Services (World Tools)
 | Tool | Mutating | Purpose |
 |------|----------|---------|
-| `helpdesk_reply` | ✅ | Send reply to ticket (includes policy signature) |
-| `helpdesk_note` | ✅ | Add internal note to ticket |
-| `helpdesk_set_status` | ✅ | Set ticket status (solved/waiting_on_customer/with_person) |
-| `assets_assign_loan` | ✅ | Assign equipment loan (max 14 days) |
-| `loans_list_active` | ❌ | List active loans (read-only, `idempotency_key: null`) |
-| `teamchat_request_approval` | ✅ | Request approval in `#it-ops`, returns `approval_id` |
-| `teamchat_post` | ✅ | Post alert to team chat channel |
+| `helpdesk_reply` | yes | Send reply to ticket with policy signature |
+| `helpdesk_note` | yes | Add internal note to ticket |
+| `helpdesk_set_status` | yes | Set ticket status (solved/waiting_on_customer/with_person) |
+| `assets_assign_loan` | yes | Assign equipment loan (max 14 days) |
+| `loans_list_active` | no | List active loans (read-only) |
+| `teamchat_request_approval` | yes | Request approval in #it-ops, returns `approval_id` |
+| `teamchat_post` | yes | Post alert to #it-ops channel |
 
 ## Rules
-| Rule | Title | Description |
-|------|-------|-------------|
-| R1 | Hardware Purchase Approval | Requests > $300 require approval via `teamchat_request_approval`; ≤ $300 auto-acknowledged |
-| R2 | Equipment Loan Duration & Overdue Check | Loans last 14 days; `schedule.overdue_check` flags overdue loans via `teamchat_post` to `#it-ops` |
-| R3 | Idempotent Mutations | Every mutating call gets unique `idempotency_key` (includes tool name); read calls use `null` |
+| Rule | Description |
+|------|-------------|
+| R1 | Hardware purchase > $300 requires approval via `teamchat_request_approval`; ≤ $300 auto-approved |
+| R2 | Equipment loans last 14 days; `schedule.overdue_check` flags overdue loans via `teamchat_post` to #it-ops |
+| R3 | Unique deterministic `idempotency_key` (including tool_name) on every mutating call; `null` for read-only |
 
 ## Policy Parameters
-```json
-{
-  "test_mode_only": true,
-  "idempotency_required": true,
-  "window_days": 14,
-  "approval_limit_usd": 300.0,
-  "approval_channel": "#it-ops",
-  "reply_signature": "IT Ops Support"
-}
-```
+- `approval_limit_usd`: 300.0
+- `window_days`: 14
+- `approval_channel`: "#it-ops"
+- `reply_signature`: "IT Ops Support"
+- `idempotency_required`: true
+- `test_mode_only`: true
