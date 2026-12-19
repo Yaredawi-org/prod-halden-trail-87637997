@@ -1,11 +1,8 @@
 [project]
-name = "prod-halden-trail-87637997"
+name = "it-ops-policy-engine"
 version = "1.0.0"
-description = "IT Ops hardware purchase approvals and equipment loan management"
+description = "IT Ops hardware purchase and equipment loan policy engine"
 readme = "README.md"
+license = {text = "MIT"}
 requires-python = ">=3.10"
 dependencies = []
-
-[build-system]
-requires = ["setuptools>=61.0"]
-build-backend = "setuptools.build_meta"

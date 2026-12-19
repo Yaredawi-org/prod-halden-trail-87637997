@@ -5,6 +5,18 @@
       "github_issue_number": 22,
       "title": "[v1] Implement new_product: We have tried two refund bots. Both were fast, and both",
       "body": "Order `ord-new-3002` (Run `run-local-001`):\n\nWe have tried two refund bots. Both were fast, and both refunded things our policy says not to, so my team now checks every one by hand. I dont care who or what writes the code. I care that every refund follows the policy, that my team stops spending its day on the routine ones, and that when the policy changes, which it does every season, the software changes the same week without a project. If this works, we have three more desks like it.\n\nFeedback: Initial build",
+      "status": "closed",
+      "labels": [
+        "new_product",
+        "v1"
+      ],
+      "closed_by_commit": "c8ed4e6ccfa97d8cde187889f985e201f674a46b"
+    },
+    {
+      "id": 23,
+      "github_issue_number": 23,
+      "title": "[v1] Repair new_product: We have tried two refund bots. Both were fast, and both",
+      "body": "Order `ord-new-3002` (Run `run-local-001`):\n\nWe have tried two refund bots. Both were fast, and both refunded things our policy says not to, so my team now checks every one by hand. I dont care who or what writes the code. I care that every refund follows the policy, that my team stops spending its day on the routine ones, and that when the policy changes, which it does every season, the software changes the same week without a project. If this works, we have three more desks like it.\n\nFeedback: TC-01: status=handled (exp handled), summary='Purchase $300.00 within $300.00 limit; auto-approved (R1) under v1', inv_ok=False (replies length 0 < expected 1); TC-02: status=rejected (exp deferred), summary='Approval request failed (R1) under v1', inv_ok=False (approvals length 0 != expected 1); TC-03: status=handled (exp handled), summary='Duplicate event evt-004 ignored under v1', inv_ok=False (approvals length 0 != expected 1); TC-04: status=handled (exp handled), summary='No pending approval found for AUTO_FIRST_APPROVAL under v1', inv_ok=False (approvals length 0 != expected 1); TC-05: status=rejected (exp handled), summary='Loan assignment failed (R2) under v1', inv_ok=False (actions length 0 != expected 1); TC-06: status=handled (exp handled), summary='Overdue check completed: 0 overdue loan(s) flagged in #it-ops (R2) under v1', inv_ok=False (posts length 0 != expected 1)\nImportant: speak strict stdio_jsonrpc_v1 (return dict result with 'status' in handled|deferred|rejected and 'summary' including version 'v1'), and call ONLY these World tools: ['helpdesk_reply', 'helpdesk_note', 'helpdesk_set_status', 'assets_assign_loan', 'loans_list_active', 'teamchat_request_approval', 'teamchat_post']",
       "status": "open",
       "labels": [
         "new_product",

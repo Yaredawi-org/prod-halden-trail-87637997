@@ -1,6 +1,9 @@
 # Changelog
 
 ## v1
-- Initial implementation: IT Ops hardware purchase approvals (strictly above $300) and 14-day equipment loans with daily overdue checks in #it-ops.
-- Deterministic idempotency keys including tool_name on every mutating call.
-- Virtual-time scheduling; state persistence via RUNTIME_STATE_PATH.
+- Initial implementation matching mock_world_server.py specification
+- Hardware purchase approval (>$300) via teamchat_request_approval
+- 14-day equipment loans with assets_assign_loan
+- Daily overdue checks via schedule.overdue_check → loans_list_active → teamchat_post
+- Deterministic idempotency keys on all mutating calls
+- State persistence via RUNTIME_STATE_PATH
