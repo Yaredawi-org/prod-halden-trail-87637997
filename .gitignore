@@ -10,7 +10,7 @@
 runtime_state.json
 *.state.json
 
-# Editor/OS junk
+# Editor / OS junk
 .DS_Store
 Thumbs.db
 .vscode/

@@ -17,8 +17,8 @@
 ├── pyproject.toml
 └── src/
     ├── __init__.py
-    ├── app.py
-    └── mold.json (written by harness)
+    ├── app.py          # main entrypoint (stdio JSON-RPC server)
+    └── mold.json       # written by harness at runtime
 ```
 
 ## Build & Run
@@ -28,21 +28,23 @@ make run     # python3 src/app.py
 ```
 
 ## Environment
-- `RUNTIME_STATE_PATH` (optional): Path to JSON state file for persistence across restarts and blue-green swaps. If unset, state is kept in-memory only.
+- `RUNTIME_STATE_PATH` (optional): Path to JSON file for persisting `processed_events`, `pending_approvals`, `completed_actions`, and `monotonic_counter` across restarts and blue-green swaps. If unset, state is kept in memory for the process lifetime.
 
 ## Wire Protocol: `stdio_jsonrpc_v1`
-- **stdin**: newline-delimited JSON-RPC requests (`{"id": "...", "method": "health|deliver", "params": {...}}`)
-- **stdout**: newline-delimited JSON-RPC responses (`{"id": "...", "result": {...}}` or `{"id": "...", "error": "..."}`)
-- Flush after every write. Debug logs go to stderr.
+- **stdin**: newline-delimited JSON-RPC requests (`{"id":..., "method":..., "params":...}`)
+- **stdout**: single-line JSON-RPC responses only (flush after each write)
+- **stderr**: debug logs
 
 ### Methods
 - `health` → `{"ok": true, "version": "v1"}`
-- `deliver` with `params: {kind, virtual_now, payload}` → `{"status": "handled|deferred|rejected", "summary": "... (R1,R2) under v1"}`
+- `deliver` with `params: { "kind": string, "virtual_now": ISO-8601, "payload": object }`
 
 ## Supported `event_kinds`
-- `ticket.created` — hardware purchase or equipment loan request
-- `approval.decided` — human approval response for purchases > $300
-- `schedule.overdue_check` — daily job to flag overdue equipment loans
+| Kind | Description |
+|------|-------------|
+| `ticket.created` | New hardware purchase or equipment loan request |
+| `approval.decided` | Human approval decision for a pending purchase |
+| `schedule.overdue_check` | Daily cron to flag overdue equipment loans |
 
 ## Services (World Tools)
 | Tool | Mutating | Purpose |
@@ -53,19 +55,21 @@ make run     # python3 src/app.py
 | `assets_assign_loan` | yes | Assign equipment loan (max 14 days) |
 | `loans_list_active` | no | List active loans (read-only) |
 | `teamchat_request_approval` | yes | Request approval in #it-ops, returns `approval_id` |
-| `teamchat_post` | yes | Post alert to #it-ops channel |
+| `teamchat_post` | yes | Post alert to team channel |
 
 ## Rules
-| Rule | Description |
-|------|-------------|
-| R1 | Hardware purchase > $300 requires approval via `teamchat_request_approval`; ≤ $300 auto-approved |
-| R2 | Equipment loans last 14 days; `schedule.overdue_check` flags overdue loans via `teamchat_post` to #it-ops |
-| R3 | Unique deterministic `idempotency_key` (including tool_name) on every mutating call; `null` for read-only |
+| Rule | Title | Description |
+|------|-------|-------------|
+| R1 | Hardware Purchase Approval | Purchases > $300 require approval via `teamchat_request_approval` in #it-ops; ≤ $300 auto-approved |
+| R2 | Equipment Loan Duration & Overdue Check | Loans last 14 days; `schedule.overdue_check` calls `loans_list_active` and posts overdue alerts to #it-ops |
+| R3 | Idempotent Mutations | Every mutating `world.call` includes a unique deterministic `idempotency_key` (includes tool_name); read-only calls use `null` |
 
 ## Policy Parameters
-- `approval_limit_usd`: 300.0
-- `window_days`: 14
-- `approval_channel`: "#it-ops"
-- `reply_signature`: "IT Ops Support"
-- `idempotency_required`: true
-- `test_mode_only`: true
+| Param | Value | Description |
+|-------|-------|-------------|
+| `test_mode_only` | true | Harness-only flag |
+| `idempotency_required` | true | Enforce unique idempotency keys |
+| `window_days` | 14 | Loan duration in days |
+| `approval_limit_usd` | 300.0 | Strict threshold for purchase approval |
+| `approval_channel` | #it-ops | Channel for approval requests and overdue alerts |
+| `reply_signature` | IT Ops Support | Signature appended to ticket replies |
