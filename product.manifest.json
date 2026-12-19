@@ -2,7 +2,7 @@
   "product_id": "prod-halden-trail-87637997",
   "version": "v1",
   "language": "python",
-  "rationale": "Single-file Python 3 stdlib implementation of the IT Ops hardware purchase and equipment loan mold. Handles ticket.created (purchase requests with approval threshold, loan requests), approval.decided (approval callbacks), and schedule.overdue_check (daily overdue loan alerts). Persists processed_events, pending_approvals, and completed_actions to RUNTIME_STATE_PATH if set, else in-memory. Uses deterministic SHA-256 idempotency keys per mutating tool call, virtual_now for all date math, and strict JSON-RPC stdio protocol.",
+  "rationale": "Single-file stdlib implementation of the IT Ops hardware purchase and equipment loan mold. Handles ticket.created (purchase requests with approval threshold, loan requests), approval.decided (async approval resolution), and schedule.overdue_check (daily overdue loan alerts). Persists processed_events, pending_approvals, and completed_actions to RUNTIME_STATE_PATH for continuity across restarts and blue-green swaps. Uses deterministic SHA-256 idempotency keys per mutating tool call, virtual_now for all date math, and strict JSON-RPC stdio protocol.",
   "build_command": [
     "/usr/bin/python3",
     "-m",
