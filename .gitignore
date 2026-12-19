@@ -1,0 +1,24 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Logs, temp, state
+*.log
+*.tmp
+*.pid
+runtime_state.json
+*.state.json
+
+# Editor / OS junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python caches, venvs, build artifacts
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+build/

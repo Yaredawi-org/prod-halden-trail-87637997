@@ -1,0 +1,20 @@
+[project]
+name = "it-ops-policy-engine"
+version = "1.0.0"
+description = "IT Ops Policy Engine for hardware purchases and equipment loans"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+license = {text = "MIT"}
+authors = [
+  {name = "Local IT Ops", email = "it-ops@example.com"}
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
