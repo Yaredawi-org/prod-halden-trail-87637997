@@ -1,22 +1,10 @@
 {
   "issues": [
     {
-      "id": 17,
-      "github_issue_number": 17,
+      "id": 19,
+      "github_issue_number": 19,
       "title": "[v1] Implement new_product: We have tried two refund bots. Both were fast, and both",
       "body": "Order `ord-new-3002` (Run `run-local-001`):\n\nWe have tried two refund bots. Both were fast, and both refunded things our policy says not to, so my team now checks every one by hand. I dont care who or what writes the code. I care that every refund follows the policy, that my team stops spending its day on the routine ones, and that when the policy changes, which it does every season, the software changes the same week without a project. If this works, we have three more desks like it.\n\nFeedback: Initial build",
-      "status": "closed",
-      "labels": [
-        "new_product",
-        "v1"
-      ],
-      "closed_by_commit": "4a83672b389cbe605b5d186a9dccd94d71f1f8a1"
-    },
-    {
-      "id": 18,
-      "github_issue_number": 18,
-      "title": "[v1] Repair new_product: We have tried two refund bots. Both were fast, and both",
-      "body": "Order `ord-new-3002` (Run `run-local-001`):\n\nWe have tried two refund bots. Both were fast, and both refunded things our policy says not to, so my team now checks every one by hand. I dont care who or what writes the code. I care that every refund follows the policy, that my team stops spending its day on the routine ones, and that when the policy changes, which it does every season, the software changes the same week without a project. If this works, we have three more desks like it.\n\nFeedback: TC-05: status=handled (exp handled), summary='Equipment loan assigned: asset ASSET-001 to USER-001, due 2025-01-29 (R2) under v1', inv_ok=False (replies length 0 < expected 1)\nImportant: speak strict stdio_jsonrpc_v1 (return dict result with 'status' in handled|deferred|rejected and 'summary' including version 'v1'), and call ONLY these World tools: ['helpdesk_reply', 'helpdesk_note', 'helpdesk_set_status', 'assets_assign_loan', 'loans_list_active', 'teamchat_request_approval', 'teamchat_post']",
       "status": "open",
       "labels": [
         "new_product",
