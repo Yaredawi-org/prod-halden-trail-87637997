@@ -2,7 +2,7 @@
   "product_id": "prod-halden-trail-87637997",
   "version": "v1",
   "language": "python",
-  "rationale": "Single-file deterministic Python app implementing IT hardware purchase approvals (> $300) and 14-day equipment loans with daily overdue checks. Uses stdlib only, persists state via RUNTIME_STATE_PATH, and follows stdio_jsonrpc_v1 protocol.",
+  "rationale": "Single-file Python 3 stdlib implementation of the ProductMold spec. Handles ticket.created (hardware purchase approvals >$300 and equipment loans up to 14 days), approval.decided (execute or close pending approvals), and schedule.overdue_check (daily scan of active loans via loans_list_active, alert via teamchat_post). Persists processed_events, pending_approvals, completed_actions to RUNTIME_STATE_PATH or in-memory across deliveries. Uses deterministic SHA-256 idempotency keys per mutating tool, virtual_now for all date math, and defensive payload parsing.",
   "build_command": [
     "/usr/bin/python3",
     "-m",
